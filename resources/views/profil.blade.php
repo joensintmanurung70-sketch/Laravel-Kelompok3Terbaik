@@ -20,7 +20,7 @@
                         <section>
                             <h3 class="text-xl font-semibold text-blue-700 mb-3 border-b pb-2">Sejarah Desa</h3>
                             <p class="text-gray-700 leading-relaxed">
-                                Desa NamaDesa didirikan pada tahun XXXX oleh... (Tuliskan ringkasan sejarah desa Anda di sini). 
+                                Desa  didirikan pada tahun XXXX oleh... (Tuliskan ringkasan sejarah desa Anda di sini). 
                                 Sejak dahulu, desa ini dikenal dengan semangat gotong royong dan kekayaan sumber daya alamnya.
                             </p>
                         </section>
