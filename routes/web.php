@@ -1,14 +1,16 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\ProfileController; 
+use App\Http\Controllers\GuestController;
+use App\Http\Controllers\PengumumanController;
 
 /*
 |--------------------------------------------------------------------------
 | ROUTE GUEST (TANPA LOGIN)
 |--------------------------------------------------------------------------
 */
-use App\Http\Controllers\GuestController;
 
 // 2. Gunakan format array untuk memanggil route
 Route::get('/', [GuestController::class, 'index']);
@@ -19,20 +21,25 @@ Route::get('/berita', [GuestController::class, 'berita']);
 Route::get('/pengumuman', [GuestController::class, 'pengumuman']);
 Route::get('/galeri', [GuestController::class, 'galeri']);
 Route::get('/kontak', [GuestController::class, 'kontak']);
+Route::get('/daftar-pengumuman', [PengumumanController::class, 'daftar_pengumuman'])->name('pengumuman.guest');
 
 /*
 |--------------------------------------------------------------------------
 | ROUTE ADMIN (WAJIB LOGIN)
 |--------------------------------------------------------------------------
 */
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\ProfilController;
-use App\Http\Controllers\Admin\BeritaController;
-
 Route::middleware(['auth'])->prefix('admin')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::resource('/profil', ProfilController::class);
-    Route::resource('/berita', BeritaController::class);
+    Route::get('/dashboard', function () {
+        return view('dashboard');
+    })->name('dashboard');
+
+    // Tambahkan 2 baris ini untuk Profil Desa
+    Route::get('/profil-desa', [ProfileController::class, 'index_desa'])->name('admin.profil.index');
+    Route::post('/profil-desa', [ProfileController::class, 'update_desa'])->name('admin.profil.update');
+
+    // Route berita yang sudah Anda buat sebelumnya
+    Route::get('/berita', [BeritaController::class, 'index'])->name('berita.index');
+    Route::post('/berita', [BeritaController::class, 'store'])->name('berita.store');
 });
 
 /*
@@ -40,7 +47,7 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
 | ROUTE PROFILE (BAWAAN BREEZE)
 |--------------------------------------------------------------------------
 */
-use App\Http\Controllers\ProfileController;
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -48,4 +55,19 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// bagian pengumuman ( bonus tambahan )
+Route::middleware(['auth'])->group(function () {
+    
+    Route::get('/pengumuman', [PengumumanController::class, 'index'])->name('pengumuman.index');
+   Route::get('/admin/pengumuman', [PengumumanController::class, 'index'])->name('pengumuman.index');
+    Route::post('/admin/pengumuman', [PengumumanController::class, 'store'])->name('pengumuman.store');
+});
+
+// fitur untuk pengumuman ( edit menghapus dan lainnyawwwww)
+Route::get('/pengumuman/edit/{id}', [PengumumanController::class, 'edit']);
+Route::post('/pengumuman/update/{id}', [PengumumanController::class, 'update']);
+Route::get('/pengumuman/delete/{id}', [PengumumanController::class, 'destroy']);
+
+// bagian detail pengumuman biar bisa di lihat warga ( guest )
+Route::get('/pengumuman/detail/{id}', [PengumumanController::class, 'show'])->name('pengumuman.show');
 require __DIR__.'/auth.php';

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
 use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -56,5 +57,24 @@ class ProfileController extends Controller
         $request->session()->regenerateToken();
 
         return Redirect::to('/');
+    }
+
+    // --- UNTUK KELOLA PROFIL DESA ---
+public function index_desa()
+{
+    // Mengambil data pertama dari tabel profil yang baru saja dibuat
+    $profil = \DB::table('profil')->first();
+    return view('profil_desa', compact('profil'));
+}
+    public function update_desa(Request $request)
+    {
+        // Update data visi & misi ke database
+        \Illuminate\Support\Facades\DB::table('profil')->where('id', 1)->update([
+            'visi' => $request->visi,
+            'misi' => $request->misi,
+            'updated_at' => now(),
+        ]);
+
+        return back()->with('success', 'Visi & Misi Desa berhasil diperbarui!');
     }
 }

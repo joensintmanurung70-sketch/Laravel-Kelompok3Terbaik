@@ -23,12 +23,9 @@
     <div class="row align-items-center">
         <div class="col-md-6">
             <h2 class="fw-bold text-success">Sekilas Tentang Desa</h2>
-            <p class="text-muted">
-                Desa merupakan unit pemerintahan terkecil yang memiliki peran penting
-                dalam pelayanan masyarakat. Website ini bertujuan untuk memberikan
-                informasi terkait profil desa, visi dan misi, serta struktur organisasi
-                secara terbuka kepada masyarakat.
-            </p>
+<p class="text-muted">
+    {{ $profil->visi ?? 'Selamat Datang di Website Resmi Desa. Kami berkomitmen memberikan pelayanan terbaik bagi masyarakat.' }}
+</p>
             <a href="/profil" class="btn btn-success btn-sm">
                 Baca Selengkapnya
             </a>
@@ -61,6 +58,7 @@
                 </div>
             </div>
         </div>
+        
 
         <!-- PENGUMUMAN -->
         <div class="col-md-4">
@@ -71,15 +69,27 @@
                         Pengumuman resmi Desa yang dapat diakses dan diunduh oleh
                         masyarakat.
                     </p>
-                    <a href="/pengumuman" class="btn btn-outline-success btn-sm">
-                        Lihat Pengumuman
-                    </a>
+                  <a href="{{ route('pengumuman.guest') }}" class="btn btn-outline-success">Lihat Pengumuman</a>
                 </div>
             </div>
         </div>
 
         <!-- GALERI -->
-        <div class="col-md-4">
+       @foreach($beritanya as $item)
+<div class="col-md-4 mb-4">
+    <div class="card h-100 shadow border-0">
+        <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="Gambar Berita" style="height: 200px; object-fit: cover;">
+        
+        <div class="card-body">
+            <h5 class="card-title fw-bold">{{ $item->judul }}</h5>
+            <p class="card-text text-muted">
+                {{ Str::limit($item->isi, 100) }}
+            </p>
+            <a href="#" class="btn btn-outline-success btn-sm">Lihat Berita</a>
+        </div>
+    </div>
+</div>
+@endforeach
             <div class="card h-100 shadow border-0">
                 <div class="card-body">
                     <h5 class="card-title fw-bold">Galeri Kegiatan</h5>
