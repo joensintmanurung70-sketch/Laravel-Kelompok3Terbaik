@@ -1,142 +1,201 @@
 @extends('guest.layouts.main')
 
-@section('title', 'Beranda')
+@section('title','Portal Desa Pintar')
 
 @section('content')
 
-<!-- ================= HERO SECTION ================= -->
-<div class="p-5 mb-5 bg-success text-white rounded">
-    <div class="container">
-        <h1 class="display-5 fw-bold">Website Resmi Desa</h1>
-        <p class="fs-5 col-md-8">
-            Media informasi resmi Desa untuk menyampaikan profil, berita, pengumuman,
-            dan kegiatan desa kepada masyarakat secara transparan dan akurat.
+<style>
+/* ================== GLOBAL ================== */
+:root{
+    --green:#1b5e20;
+    --gold:#fbc02d;
+}
+body{
+    background:linear-gradient(-45deg,#e8f5e9,#e3f2fd,#f1f8e9);
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+    font-family:'Inter',system-ui;
+}
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* ================== HERO ================== */
+.hero{
+    background:linear-gradient(135deg,#1b5e20,#43a047);
+    border-radius:30px;
+    color:white;
+    padding:70px;
+    position:relative;
+    overflow:hidden;
+}
+.hero::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='2' fill='%23ffffff'/%3E%3C/svg%3E");
+    opacity:.12;
+}
+
+/* ================== CARD ================== */
+.card-3d{
+    border-radius:24px;
+    transition:.5s;
+}
+.card-3d:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 30px 60px rgba(0,0,0,.2);
+}
+
+/* ================== BUTTON ================== */
+.btn-gold{
+    background:var(--gold);
+    color:var(--green);
+    border-radius:50px;
+    font-weight:800;
+    padding:14px 36px;
+}
+
+/* ================== SCROLL ================== */
+.fade{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+.fade.show{
+    opacity:1;
+    transform:none;
+}
+
+/* ================== ASSISTANT ================== */
+.assistant{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:130px;
+    z-index:999;
+    animation:float 4s infinite;
+    cursor:pointer;
+}
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-12px)}
+}
+.bubble{
+    position:absolute;
+    bottom:150px;
+    background:white;
+    padding:12px 16px;
+    border-radius:16px;
+    font-size:13px;
+    box-shadow:0 15px 30px rgba(0,0,0,.2);
+}
+.wave{animation:wave 1.5s infinite;transform-origin:10px 10px}
+@keyframes wave{
+    0%{transform:rotate(0)}
+    30%{transform:rotate(25deg)}
+    60%{transform:rotate(-10deg)}
+    100%{transform:rotate(0)}
+}
+
+/* ================== DARK MODE ================== */
+body.dark{
+    background:#0f172a;
+    color:white;
+}
+body.dark .card,
+body.dark .bubble{
+    background:#1e293b;
+    color:white;
+}
+</style>
+
+<!-- HERO -->
+<div class="container mt-4 fade">
+    <div class="hero shadow-lg">
+        <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill">
+            SMART DIGITAL VILLAGE
+        </span>
+        <h1 class="fw-bolder mt-4">
+            Portal Resmi <span class="text-warning">Desa Tomok</span>
+        </h1>
+        <p class="fs-4 opacity-90">
+            Desa modern, transparan, dan berbasis teknologi masa depan.
         </p>
-        <a href="/profil" class="btn btn-light btn-lg mt-3">
-            Profil Desa
+        <a href="{{ route('admin.profil.index') }}" class="btn btn-gold btn-lg mt-3">
+            Jelajahi Desa 🚀
         </a>
     </div>
 </div>
 
-<!-- ================= PROFIL SINGKAT DESA ================= -->
-<section class="mb-5">
-    <div class="row align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold text-success">Sekilas Tentang Desa</h2>
-<p class="text-muted">
-    {{ $profil->visi ?? 'Selamat Datang di Website Resmi Desa. Kami berkomitmen memberikan pelayanan terbaik bagi masyarakat.' }}
-</p>
-            <a href="/profil" class="btn btn-success btn-sm">
-                Baca Selengkapnya
-            </a>
-        </div>
-        <div class="col-md-6 text-center">
-            <img src="https://via.placeholder.com/450x250"
-                 class="img-fluid rounded shadow"
-                 alt="Profil Desa">
-        </div>
+<!-- LAYANAN -->
+<section class="container my-5 fade" id="layanan">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold text-success">Layanan Digital Desa</h2>
     </div>
-</section>
-
-<!-- ================= MENU INFORMASI UTAMA ================= -->
-<section class="mb-5">
-    <h2 class="fw-bold text-center text-success mb-4">Informasi Desa</h2>
-
     <div class="row g-4">
-        <!-- BERITA -->
         <div class="col-md-4">
-            <div class="card h-100 shadow border-0">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">Berita Desa</h5>
-                    <p class="card-text text-muted">
-                        Informasi terbaru mengenai kegiatan dan perkembangan yang
-                        terjadi di lingkungan Desa.
-                    </p>
-                    <a href="/berita" class="btn btn-outline-success btn-sm">
-                        Lihat Berita
-                    </a>
-                </div>
+            <div class="card card-3d p-4 text-center h-100">
+                <div class="fs-1">📰</div>
+                <h5 class="fw-bold">Berita Desa</h5>
+                <a href="/berita" class="btn btn-outline-success rounded-pill mt-3">Buka</a>
             </div>
         </div>
-        
-
-        <!-- PENGUMUMAN -->
         <div class="col-md-4">
-            <div class="card h-100 shadow border-0">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">Pengumuman</h5>
-                    <p class="card-text text-muted">
-                        Pengumuman resmi Desa yang dapat diakses dan diunduh oleh
-                        masyarakat.
-                    </p>
-                  <a href="{{ route('pengumuman.guest') }}" class="btn btn-outline-success">Lihat Pengumuman</a>
-                </div>
+            <div class="card card-3d p-4 text-center h-100">
+                <div class="fs-1">📢</div>
+                <h5 class="fw-bold">Pengumuman</h5>
+                <a href="{{ route('pengumuman.guest') }}" class="btn btn-outline-warning rounded-pill mt-3">Buka</a>
             </div>
         </div>
-
-        <!-- GALERI -->
-       @foreach($beritanya as $item)
-<div class="col-md-4 mb-4">
-    <div class="card h-100 shadow border-0">
-        <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="Gambar Berita" style="height: 200px; object-fit: cover;">
-        
-        <div class="card-body">
-            <h5 class="card-title fw-bold">{{ $item->judul }}</h5>
-            <p class="card-text text-muted">
-                {{ Str::limit($item->isi, 100) }}
-            </p>
-            <a href="#" class="btn btn-outline-success btn-sm">Lihat Berita</a>
+        <div class="col-md-4">
+            <div class="card card-3d p-4 text-center h-100">
+                <div class="fs-1">📸</div>
+                <h5 class="fw-bold">Galeri Desa</h5>
+                <a href="/galeri" class="btn btn-outline-primary rounded-pill mt-3">Buka</a>
+            </div>
         </div>
     </div>
+</section>
+
+<!-- ASSISTANT -->
+<div class="assistant" id="assistant">
+    <div class="bubble" id="bubble">👋 Selamat datang di Desa Tomok!</div>
+    <svg viewBox="0 0 120 200">
+        <circle cx="60" cy="35" r="22" fill="#ffccbc"/>
+        <rect x="35" y="60" width="50" height="80" rx="14" fill="#2e7d32"/>
+        <rect x="18" y="70" width="18" height="50" rx="8" fill="#ffccbc"/>
+        <rect x="84" y="70" width="18" height="60" rx="8" fill="#ffccbc" class="wave"/>
+    </svg>
 </div>
-@endforeach
-            <div class="card h-100 shadow border-0">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">Galeri Kegiatan</h5>
-                    <p class="card-text text-muted">
-                        Dokumentasi kegiatan dan event yang diselenggarakan oleh Desa.
-                    </p>
-                    <a href="/galeri" class="btn btn-outline-success btn-sm">
-                        Lihat Galeri
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
 
-<!-- ================= VISI & MISI ================= -->
-<section class="mb-5 bg-light p-4 rounded">
-    <h2 class="fw-bold text-success mb-3">Visi & Misi Desa</h2>
+<script>
+// scroll anim
+const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('show')));
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
 
-    <h5 class="fw-bold">Visi</h5>
-    <p class="text-muted">
-        Mewujudkan Desa yang maju, mandiri, dan sejahtera melalui pelayanan
-        publik yang transparan dan partisipatif.
-    </p>
+// assistant chat
+const texts=[
+"👋 Selamat datang!",
+"📌 Klik aku untuk layanan desa",
+"🌐 Desa Tomok sudah digital!",
+"🏛️ Transparan & modern"
+];
+let i=0;
+setInterval(()=>{
+    bubble.innerText=texts[i++%texts.length];
+},3000);
 
-    <h5 class="fw-bold">Misi</h5>
-    <ul class="text-muted">
-        <li>Meningkatkan kualitas pelayanan kepada masyarakat.</li>
-        <li>Mendorong pembangunan desa yang berkelanjutan.</li>
-        <li>Meningkatkan partisipasi masyarakat dalam pembangunan.</li>
-    </ul>
-</section>
+// click assistant
+assistant.onclick=()=>{
+    document.getElementById('layanan').scrollIntoView({behavior:'smooth'});
+};
 
-<!-- ================= KONTAK SINGKAT ================= -->
-<section class="mb-5">
-    <div class="row">
-        <div class="col-md-8">
-            <h2 class="fw-bold text-success">Kontak Desa</h2>
-            <p class="text-muted">
-                Untuk informasi lebih lanjut, masyarakat dapat menghubungi
-                kantor Desa melalui halaman kontak resmi.
-            </p>
-            <a href="/kontak" class="btn btn-success btn-sm">
-                Hubungi Kami
-            </a>
-        </div>
-    </div>
-</section>
+// auto dark mode
+const h=new Date().getHours();
+if(h>=18||h<=5)document.body.classList.add('dark');
+</script>
 
 @endsection

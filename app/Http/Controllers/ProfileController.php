@@ -77,4 +77,10 @@ public function index_desa()
 
         return back()->with('success', 'Visi & Misi Desa berhasil diperbarui!');
     }
+
+    public function index()
+{
+    $profil = DB::table('profil')->first();
+    return view('profil_desa', compact('profil'));
+}
 }

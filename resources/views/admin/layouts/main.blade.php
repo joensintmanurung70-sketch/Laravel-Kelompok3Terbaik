@@ -45,7 +45,7 @@
             <a href="/admin/dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
             <a href="/admin/profil"><i class="bi bi-building"></i> Profil Desa</a>
             <a href="/admin/berita"><i class="bi bi-newspaper"></i> Berita</a>
-            <a href="/admin/pengumuman"><i class="bi bi-megaphone"></i> Pengumuman</a>
+            <a href="/admin/pengumuman"><i class="bi bi-megaphone"></i> Update Pengumuma ( Admin )</a>
             <a href="/admin/galeri"><i class="bi bi-images"></i> Galeri</a>
             <a href="/admin/kontak"><i class="bi bi-telephone"></i> Kontak</a>
 

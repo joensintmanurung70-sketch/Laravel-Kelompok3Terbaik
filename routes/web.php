@@ -5,7 +5,12 @@ use App\Http\Controllers\BeritaController;
 use App\Http\Controllers\ProfileController; 
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\PengumumanController;
+use App\Http\Controllers\Admin\SelengkapnyaController;
 
+// Route untuk halaman selengkapnya
+Route::get('/profil-desa', function () {
+    return view('Selengkapnya'); // Pastikan nama file sesuai (Case Sensitive)
+})->name('profil.desa');
 /*
 |--------------------------------------------------------------------------
 | ROUTE GUEST (TANPA LOGIN)
@@ -16,11 +21,13 @@ use App\Http\Controllers\PengumumanController;
 Route::get('/', [GuestController::class, 'index']);
 
 Route::get('/', [GuestController::class, 'home']);
-Route::get('/profil', [GuestController::class, 'profil']);
+// Route::get('/profil', [GuestController::class, 'profil']);
 Route::get('/berita', [GuestController::class, 'berita']);
 Route::get('/pengumuman', [GuestController::class, 'pengumuman']);
 Route::get('/galeri', [GuestController::class, 'galeri']);
 Route::get('/kontak', [GuestController::class, 'kontak']);
+// --- ROUTE GUEST (TANPA LOGIN) ---.
+Route::get('/profil', [ProfileController::class, 'index']);
 Route::get('/daftar-pengumuman', [PengumumanController::class, 'daftar_pengumuman'])->name('pengumuman.guest');
 
 /*
@@ -70,4 +77,9 @@ Route::get('/pengumuman/delete/{id}', [PengumumanController::class, 'destroy']);
 
 // bagian detail pengumuman biar bisa di lihat warga ( guest )
 Route::get('/pengumuman/detail/{id}', [PengumumanController::class, 'show'])->name('pengumuman.show');
+
+// bagian galeri
+Route::get('/galeri', function () {
+    return view('galeri');
+});
 require __DIR__.'/auth.php';
